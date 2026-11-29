@@ -180,4 +180,13 @@ public class ZSkillAutoConfiguration {
             }
         }
     }
+
+    /**
+     * 板块资产自上报声明 (4A 资产台账)。实际是否上报听宿主 z.ctc.asset.enabled
+     * (z-ctc-asset-starter 装配层闸门), 本 bean 只挂声明, 缺 starter 依赖时也不受影响。
+     */
+    @org.springframework.context.annotation.Bean("zskill_asset_manifest_provider")
+    public SkillAssetManifestProvider zskillAssetManifestProvider() {
+        return new SkillAssetManifestProvider();
+    }
 }
