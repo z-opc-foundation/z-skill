@@ -1,6 +1,7 @@
 package com.zifang.z.skill.core.search;
 
 import com.zifang.z.skill.api.dto.SkillDto;
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.skill.api.dto.SkillSearchResultDto;
 import com.zifang.z.skill.api.exception.SkillException;
 import com.zifang.z.skill.api.spec.SkillSpec;
@@ -63,7 +64,7 @@ public class SkillSearchEngine {
         }
         facets.put("source", sortDesc(sourceFacet));
         long ms = (System.nanoTime() - started) / 1000000L;
-        return new SkillSearchResultDto(pageItems, q.query == null ? "" : q.query.trim(),
+        return new SkillSearchResultDto(pageItems, StringUtil.trimToEmpty(q.query),
                 searchType(tokens), scored.size(), page, perPage, ms, facets.get("category"), facets);
     }
 

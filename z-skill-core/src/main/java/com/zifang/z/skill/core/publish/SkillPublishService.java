@@ -1,6 +1,7 @@
 package com.zifang.z.skill.core.publish;
 
 import com.zifang.z.skill.api.dto.SkillDto;
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.skill.api.exception.SkillException;
 import com.zifang.z.skill.api.spec.SkillFormat;
 import com.zifang.z.skill.core.registry.SkillRegistry;
@@ -383,7 +384,7 @@ public class SkillPublishService {
             sb.append("title: ").append(oneLine(title)).append('\n');
         }
         sb.append("---\n\n");
-        String body = rawContent == null ? "" : rawContent.trim();
+        String body = StringUtil.trimToEmpty(rawContent);
         if (!body.isEmpty()) {
             sb.append(body).append('\n');
         }
@@ -436,7 +437,7 @@ public class SkillPublishService {
         Set<String> out = new LinkedHashSet<String>();
         if (raw instanceof List) {
             for (Object o : (List<?>) raw) {
-                String t = o == null ? "" : String.valueOf(o).trim();
+                String t = StringUtil.trimToEmpty(StringUtil.toString(o));
                 if (!t.isEmpty() && t.length() <= 64) {
                     out.add(t);
                 }
