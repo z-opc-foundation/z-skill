@@ -124,7 +124,7 @@
             <dependency>
                 <groupId>io.github.yuku123</groupId>
                 <artifactId>z-util-core</artifactId>
-                <version>1.2.6</version>
+                <version>1.2.17</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>

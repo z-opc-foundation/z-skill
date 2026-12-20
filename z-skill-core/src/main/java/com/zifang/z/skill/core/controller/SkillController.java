@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import com.zifang.util.core.lang.StringUtil;
 
 /**
  * Skill Marketplace REST — 面向 z-opc 前端/自家客户端的那套接口.
@@ -314,7 +315,7 @@ public class SkillController {
     }
 
     private static String text(Object value) {
-        return value == null ? null : String.valueOf(value);
+        return StringUtil.toString(value);
     }
 
     @DeleteMapping("/uninstall/{id}")

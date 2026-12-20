@@ -22,6 +22,10 @@
          父链 z-boot-parent:1.2.4 提供同值. -->
 
     <dependencies>
+        <dependency>
+            <groupId>io.github.yuku123</groupId>
+            <artifactId>z-util-core</artifactId>
+        </dependency>
         <!-- 版本由仓库根 dependencyManagement 的 project.version 自钉提供(不再写 revision 属性),
              这样 reactor 版本不会被 z-boot-fleet 的 z-skill* 槽位改写. -->
         <dependency>
